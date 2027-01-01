@@ -7,7 +7,6 @@ Make sure to properly backup all of your phone's partitions before this, you WIL
 
 - Never use another phone's firmware, and never share your dumps or the `firmware` and `out` folders. They contain your IMEI data.
 - Never install the original `qcremotefs7180`, `qcfirmware7180` or `qcspi7180` drivers.
-- Do not connect the phone to a PC while Windows is running.
 - The renamed 6115 driver packages match the drivers on my phone, but have not been installed from this repository yet.
 
 # Status
@@ -21,7 +20,7 @@ What works?
 | eMMC | ✅ | All partitions except userdata are read-only if `emmcgpt.sys` is in place in Windows. Still, be really careful with this! |
 | microSD | ✅ | Only high-speed mode |
 | USB | ✅ | |
-| Charging | ✅ | Only tested with a USB-C charger. Power Delivery hub untested |
+| Charging | ✅ | Only tested with USB-C charger, charging from a PC untested, Power Delivery hub also untested |
 | Speaker | ✅ | Capped at -24 dB for safety |
 | Wi-Fi | ✅ | Link maxed out |
 | Mobile data | ✅ | |
@@ -37,7 +36,7 @@ The scripts are in `drivers/qualcomm-6115`, and the speaker ones in `drivers/g30
 1. Get the original qc7180 drivers, version 200.0.2.0. Any other version is refused.
 2. On the PC, run **`get-firmware.ps1 -Dumps <directory>`** (7-Zip required). The directory needs `modem_a.img`, `fsg_a.img`, `persist.img`, `modemst1.img`, `modemst2.img` and `fsc.img` from your own phone.
 3. On the PC, run **`build.ps1 -Original <directory>`** (you will need the WDK).
-4. Deploy Windows 11 to the phone's eMMC using Mass Storage Mode. This erases Android. You will have to use the userdata partition for this, as Motorola's bootloader refuses a changed GPT, which will soft-brick the phone, so resizing userdata for a dualboot is impossible.
+4. Deploy Windows 11 to the phone's eMMC using Mass Storage Mode. This erases Android. You will have to use the userdata partition for this, as the bootloader refuses a changed GPT, which will soft-brick the phone, so resizing userdata for a dualboot is impossible.
 5. Before the first start, still from the PC, prepare the deployed Windows. Without this it cannot find its own partition:
    - Build and test-sign `drivers/emmcgpt`, and copy `emmcgpt.sys` to `Windows\System32\drivers`.
    - In its offline registry, add the `emmcgpt` service (`Type` 1, `Start` 0, `ErrorControl` 1, `ImagePath` `System32\drivers\emmcgpt.sys`).
@@ -49,4 +48,4 @@ The scripts are in `drivers/qualcomm-6115`, and the speaker ones in `drivers/g30
 9. To remove the drivers: **`install.ps1 -Undo`**. This does not remove `emmcgpt`, which Windows needs to start.
 
 # Licences
-BSD 2-Clause for this repository only. Qualcomm's drivers and Motorola's firmware are not included.
+BSD 2-Clause for this repository only.
