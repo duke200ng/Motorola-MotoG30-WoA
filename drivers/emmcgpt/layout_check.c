@@ -1,0 +1,41 @@
+#include <wdm.h>
+#include <stddef.h>
+#define CHK(e) _Static_assert(e, #e)
+CHK(sizeof(void *) == 8);
+CHK(offsetof(IRP, MdlAddress) == 0x08);
+CHK(offsetof(IRP, AssociatedIrp) == 0x18);
+CHK(offsetof(IRP, IoStatus) == 0x30);
+CHK(offsetof(IRP, PendingReturned) == 0x41);
+CHK(offsetof(IRP, UserBuffer) == 0x70);
+CHK(offsetof(IRP, Tail.Overlay.CurrentStackLocation) == 0xB8);
+CHK(sizeof(IRP) == 0xD0);
+CHK(sizeof(IO_STACK_LOCATION) == 0x48);
+CHK(offsetof(IO_STACK_LOCATION, Parameters) == 0x08);
+CHK(offsetof(IO_STACK_LOCATION, DeviceObject) == 0x28);
+CHK(offsetof(IO_STACK_LOCATION, CompletionRoutine) == 0x38);
+CHK(offsetof(IO_STACK_LOCATION, Context) == 0x40);
+CHK(offsetof(IO_STACK_LOCATION, Parameters.Read.Length) == 0x08);
+CHK(offsetof(IO_STACK_LOCATION, Parameters.Read.ByteOffset) == 0x18);
+CHK(offsetof(IO_STACK_LOCATION, Parameters.Write.ByteOffset) == 0x18);
+CHK(offsetof(IO_STACK_LOCATION, Parameters.DeviceIoControl.InputBufferLength) == 0x10);
+CHK(offsetof(IO_STACK_LOCATION, Parameters.DeviceIoControl.IoControlCode) == 0x18);
+CHK(offsetof(DEVICE_OBJECT, AttachedDevice) == 0x18);
+CHK(offsetof(DEVICE_OBJECT, Flags) == 0x30);
+CHK(offsetof(DEVICE_OBJECT, Characteristics) == 0x34);
+CHK(offsetof(DEVICE_OBJECT, DeviceExtension) == 0x40);
+CHK(offsetof(DEVICE_OBJECT, DeviceType) == 0x48);
+CHK(offsetof(DEVICE_OBJECT, StackSize) == 0x4C);
+CHK(offsetof(DEVICE_OBJECT, AlignmentRequirement) == 0x98);
+CHK(offsetof(DEVICE_OBJECT, DeviceQueue) == 0xA0);
+CHK(offsetof(DEVICE_OBJECT, Dpc) == 0xC8);
+CHK(offsetof(DEVICE_OBJECT, DeviceObjectExtension) == 0x138);
+CHK(sizeof(DEVICE_OBJECT) == 0x148);
+CHK(offsetof(DRIVER_OBJECT, DriverExtension) == 0x30);
+CHK(offsetof(DRIVER_OBJECT, DriverUnload) == 0x68);
+CHK(offsetof(DRIVER_OBJECT, MajorFunction) == 0x70);
+CHK(offsetof(DRIVER_EXTENSION, AddDevice) == 0x08);
+CHK(sizeof(KEVENT) == 0x18);
+CHK(sizeof(IO_STATUS_BLOCK) == 0x10);
+CHK(offsetof(MDL, MdlFlags) == 0x0A);
+CHK(offsetof(MDL, MappedSystemVa) == 0x18);
+CHK(sizeof(IO_REMOVE_LOCK) == sizeof(IO_REMOVE_LOCK_COMMON_BLOCK));

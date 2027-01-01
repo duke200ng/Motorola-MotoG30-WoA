@@ -1,0 +1,48 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %Provider%
+DriverVer   = 12/23/2026, 1.0.0.2
+CatalogFile = g30spi.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Disk%,,, ""
+
+[SourceDisksFiles]
+g30spi.sys = 1,,
+
+[Manufacturer]
+%Provider% = Models, NTARM64.10.0...16299
+
+[Models.NTARM64.10.0...16299]
+%Desc% = Inst, ACPI\CAPR0A88
+
+[Inst]
+CopyFiles = @g30spi.sys
+
+[Inst.Services]
+AddService = g30spi, 0x00000002, Svc
+
+[Svc]
+DisplayName   = %Desc%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %13%\g30spi.sys
+Dependencies  = SpbCx
+
+[Inst.Wdf]
+KmdfService = g30spi, WdfSect
+
+[WdfSect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+Provider = "caprip-project (test)"
+Disk     = "G30 SPI disk"
+Desc     = "Moto G30 touch SPI bus"

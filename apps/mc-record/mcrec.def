@@ -1,0 +1,9 @@
+LIBRARY mcrec
+EXPORTS
+  wglCreateContext=my_wglCreateContext
+  wglDeleteContext=my_wglDeleteContext
+  wglMakeCurrent=my_wglMakeCurrent
+  wglShareLists=my_wglShareLists
+  wglGetCurrentContext=my_wglGetCurrentContext
+  wglGetCurrentDC=my_wglGetCurrentDC
+  wglGetProcAddress=my_wglGetProcAddress

@@ -1,0 +1,16 @@
+out/
+ddk/
+x64/
+arm64/
+sh.h
+o.h
+*.sys
+*.exe
+*.dll
+*.cat
+*.cer
+*.pfx
+*.pdb
+*.obj
+*.dat
+*.bmp
