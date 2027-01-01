@@ -51,11 +51,19 @@ public static class Delta
         return ops.ToArray();
     }
 
+    public static string[] MakeText(byte[] o, byte[] n)
+    {
+        string[] ops = Make(o, n);
+        for (int i = 0; i < ops.Length; i++) if (ops[i][0] == 'D') ops[i] = "T " + Encoding.GetEncoding(28591).GetString(Apply(o, new string[] { ops[i] }));
+        return ops;
+    }
+
     public static byte[] Apply(byte[] o, string[] ops)
     {
         MemoryStream m = new MemoryStream();
         foreach (string op in ops)
         {
+            if (op.StartsWith("T ")) { byte[] t = Encoding.GetEncoding(28591).GetBytes(op.Substring(2)); m.Write(t, 0, t.Length); continue; }
             string[] p = op.Split(' ');
             if (p[0] == "C") m.Write(o, int.Parse(p[1]), int.Parse(p[2]));
             else if (p[0] == "D") for (int i = 0; i < p[1].Length; i += 2) m.WriteByte(Convert.ToByte(p[1].Substring(i, 2), 16));

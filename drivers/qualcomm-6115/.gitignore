@@ -1,1 +1,9 @@
 out/
+firmware/
+rfs/
+*.img
+*.mbn
+bootmodem_*
+bdwlan*
+*.jsn
+*.acdb

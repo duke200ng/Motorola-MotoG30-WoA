@@ -1,0 +1,66 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%PROV%
+DriverVer=12/24/2026,1.0.0.2
+CatalogFile=capadsp.cat
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%DISK%
+[SourceDisksFiles]
+capsubsys.sys=1
+g30_adsp.mbn=1
+[Files]
+capsubsys.sys
+g30_adsp.mbn
+[Manufacturer]
+%PROV%=Std,NTARM64
+[Std.NTARM64]
+%DESC%=Dev,ACPI\CAPR081D
+[Dev.NT]
+CopyFiles=Files
+AddReg=Adsp
+[Dev.NT.HW]
+AddReg=Acl,Child,Pd
+[Acl]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)(A;;GA;;;S-1-5-84-0-0-0-0-0)"
+[Adsp]
+HKR,,"AdspImagePath",0x00000000,%13%\g30_adsp.mbn
+HKR,0\ADSP,"RPEC",0x00010000,"{99CA9C16-4E1E-4970-B49E-2CA56753588B}"
+HKR,0\ADSP,"Interfaces",0x00010000,"{E2EB84C1-4068-4994-A48F-F3AC0D38DC29}","{F9D15453-8335-434c-AA72-FCD925F135F3}"
+HKR,ADSP,"MANU",0x00010001,0x06be0baf
+[Child]
+HKR,Mappings,"PathMappingKeyName",0x00000000,"Default"
+HKR,Desktop,"NumChildren",0x00010001,1
+HKR,Desktop\0,"_HID",0x00000000,"CAPR0824"
+HKR,Desktop\0,"_UID",0x00010001,0
+HKR,Desktop\0,"_ADR",0x00010001,0
+HKR,Desktop\0,"DeviceType",0x00010001,0x1D
+HKR,Desktop\0,"SupriseRemoval",0x00010001,1
+HKR,Desktop\0,"ChildRemoval",0x00010001,1
+HKR,Desktop\0,"FriendlyName",0x00000000,"Audio Device"
+HKR,Desktop\0,"SurpriseRemovePD",0x00000000,"{0A35A787-A69F-4A90-8B78-0710BA7BB82C}"
+[Pd]
+HKR,PDInfo,"NumPDs",0x00010001,1
+HKR,PDInfo\0,"PDName",0x00000000,"msm/adsp/audio_pd"
+HKR,PDInfo\0,"GUID",0x00000000,"{0A35A787-A69F-4A90-8B78-0710BA7BB82C}"
+[Dev.NT.Services]
+AddService=capsubsys,0x2,Svc
+[Svc]
+DisplayName=%SVC%
+ServiceType=1
+StartType=4
+ErrorControl=1
+ServiceBinary=%13%\capsubsys.sys
+[Dev.NT.Wdf]
+KmdfService=capsubsys,Wdf
+[Wdf]
+KmdfLibraryVersion=1.25
+[Strings]
+PROV="moto g30 port (unofficial)"
+DISK="moto g30 driver disk"
+DESC="Qualcomm(R) Aqstic(TM)"
+SVC="Snapdragon (TM) X15 LTE Modem"

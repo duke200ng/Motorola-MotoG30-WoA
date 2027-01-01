@@ -1,0 +1,55 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%PROV%
+DriverVer=12/28/2026,1.0.0.4
+CatalogFile=cappil.cat
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%DISK%
+[SourceDisksFiles]
+cappil.sys=1
+[Files]
+cappil.sys
+[Manufacturer]
+%PROV%=Std,NTARM64
+[Std.NTARM64]
+%DESC%=Dev,ACPI\CAPR04DF
+[Dev.NT]
+CopyFiles=Files
+[Dev.NT.HW]
+AddReg=Acl,Pil
+[Acl]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+[Pil]
+HKR,SubsystemLoad\MODEM,MemoryAlignment,0x00010001,0x00100000
+HKR,SubsystemLoad\MODEM,MemoryAddress,0x00010001,0x4AB00000
+HKR,SubsystemLoad\MODEM,MemoryReservation,0x00010001,0x06900000
+HKR,SubsystemLoad\ADSP,MemoryAddress,0x00010001,0x52200000
+HKR,SubsystemLoad\ADSP,MemoryReservation,0x00010001,0x01C00000
+HKR,SubsystemLoad\ADSP,MemoryAlignment,0x00010001,0x00100000
+HKR,IMEM,BaseAddress,0x00010001,0x0C125000
+HKR,IMEM,Offset,0x00010001,0x0000094C
+HKR,PilConfig,HypProtectionEnabled,0x00010001,0
+HKR,PilConfig,DoNotReturnMemoryToHLOS,0x00010001,1
+HKR,PGCM,BaseAddress,0x00010001,0x4AB00000
+HKR,PGCM,Size,0x00010001,0x06E00000
+[Dev.NT.Services]
+AddService=cappil,0x2,Svc
+[Svc]
+DisplayName=%DESC%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\cappil.sys
+[Dev.NT.Wdf]
+KmdfService=cappil,Wdf
+[Wdf]
+KmdfLibraryVersion=1.25
+[Strings]
+PROV="moto g30 port (unofficial)"
+DISK="moto g30 driver disk"
+DESC="G30 firmware loader"

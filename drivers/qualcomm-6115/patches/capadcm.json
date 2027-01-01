@@ -1,0 +1,188 @@
+{
+    "name":  "capadcm",
+    "files":  [
+                  {
+                      "from":  "qcadcm7180/qcadcm7180.sys",
+                      "as":  "capadcm.sys",
+                      "sha256":  "959dfe309aa7ba907431ea1674efa09ca5e2a718d927c54d898dc7f1be6f56e7",
+                      "result":  "548b3a1ea203a5a3045b4ab12a1f84b1d1aedff336f38a7e5921356edc5407db",
+                      "steps":  [
+                                    "C 0 328",
+                                    "D AD1D",
+                                    "C 330 79",
+                                    "D 0000000000",
+                                    "C 414 324378",
+                                    "D A80240F908BD4092E80B00F9A90A40B988008052E8270329E0430091AD3F0094F403002AE82340B948000034A80E00B92A010014",
+                                    "C 324844 273172"
+                                ]
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Bluetooth_cal_qsp.acdb",
+                      "as":  "Bluetooth_cal_qsp.acdb",
+                      "sha256":  "b2907d00dc91b0bb3bc90eb735d37553864e8579063b354da5aa7355b9f06bb9"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Codec_cal_qsp.acdb",
+                      "as":  "Codec_cal_qsp.acdb",
+                      "sha256":  "8f965928ec0f4e06ebcb438d35dadf23cb72f5b334b6846820f9191b83e5c2e8"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/General_cal_qsp.acdb",
+                      "as":  "General_cal_qsp.acdb",
+                      "sha256":  "9adfc7e8c8be1a84707e14c445d39406eff018f4a021e8c197d1490b4fa54a36"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Global_cal_qsp.acdb",
+                      "as":  "Global_cal_qsp.acdb",
+                      "sha256":  "92e4ba18b65d40953573bb8da919f6ab7b9d5092f754252d0f2b44b5582123a2"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Handset_cal_qsp.acdb",
+                      "as":  "Handset_cal_qsp.acdb",
+                      "sha256":  "53de7be09f080ba355cf408547ebd4abb393b8a7786c76a9238cba37f342deac"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Hdmi_cal_qsp.acdb",
+                      "as":  "Hdmi_cal_qsp.acdb",
+                      "sha256":  "40ab2cce68b0a7240db8e56736fa5f767cc6f02223870b116d8678d1523faa86"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Headset_cal_qsp.acdb",
+                      "as":  "Headset_cal_qsp.acdb",
+                      "sha256":  "37a10b6ab711bce02d5fdee4fced3a576093852c32c4e807c712636b14f19f42"
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/Speaker_cal_qsp.acdb",
+                      "as":  "Speaker_cal_qsp.acdb",
+                      "sha256":  "8c6de0dfd3b7fc15f636cc4b67119eadc560e7c41da3014381eff4c72e085db4",
+                      "result":  "ffc7d75b9e9a66a215a901e910742325b2e5263b89d5df580ac7310a280c66ce",
+                      "steps":  [
+                                    "C 0 418288",
+                                    "D 00",
+                                    "C 418289 73287"
+                                ]
+                  },
+                  {
+                      "from":  "qcacsp_cls7180/workspaceFile_qsp.qwsp",
+                      "as":  "workspaceFile_qsp.qwsp",
+                      "sha256":  "791482e3746a7367914447e2bb5d361e1177e46549bb5e17bf50c18f0cb9ae38"
+                  }
+              ],
+    "inf":  {
+                "from":  [
+                             {
+                                 "name":  "qcadcm7180/qcadcm7180.inf",
+                                 "sha256":  "de7e3d0c9abaf6d982c9eae68771497e5105bdd53564d06af32d31fed28b00fe"
+                             },
+                             {
+                                 "name":  "qcacsp_cls7180/qcacsp_cls7180.inf",
+                                 "sha256":  "31fbd9c7c7c95f4182ab1e1b739b3820551b804866508a3d1ae46b1f0bf2095b"
+                             }
+                         ],
+                "result":  "1fd6112a051373ebd85aa17dd823c9ec87b2182aaee94b095039eed957a0c3d0",
+                "steps":  [
+                              "C 5068 43",
+                              "T System",
+                              "C 256 62",
+                              "T PROV",
+                              "C 322 12",
+                              "T =12/24/2026,1.0.0.3\r\nCatalogFile=capadcm.cat\r\nPnpLockdown=1",
+                              "C 408 35",
+                              "T =13\r\n",
+                              "C 452 21",
+                              "T =%DISK%\r",
+                              "C 488 21",
+                              "T capadcm.sys=",
+                              "C 5616 25",
+                              "T =",
+                              "C 5644 21",
+                              "T =",
+                              "C 5668 23",
+                              "T =1\r",
+                              "C 5696 20",
+                              "T =1",
+                              "C 5720 22",
+                              "T =1\r\n",
+                              "C 5748 17",
+                              "T =",
+                              "C 5768 23",
+                              "T =1\r",
+                              "C 5796 21",
+                              "T =",
+                              "C 5592 16",
+                              "T _qsp.qwsp=1\r\n[Files]\r\ncapadcm.sys",
+                              "C 8048 198",
+                              "C 684 17",
+                              "T PROV%=Std,NTARM64\r\n[Std.NTARM64]\r\n%DESC%=Dev,ADSP\\VEN_CAPR",
+                              "C 6308 25",
+                              "T \r\n%DESC%=Dev,ADSP\\VEN_CAPR\u0026DEV_0824\r\n%DESC%=Dev,ADSP\\CAPR0824\r\n[Dev.NT]\r\nCopyFiles=Files\r\n[Dev.NT.HW]\r\nAddReg=Reg\r\n[Re",
+                              "C 1188 449",
+                              "T H",
+                              "C 1656 341",
+                              "T 0F121",
+                              "C 2002 58",
+                              "T 0F121008",
+                              "C 2068 55",
+                              "T 0F12100C",
+                              "C 2131 840",
+                              "C 7140 36",
+                              "T 1, 0x00000000, ",
+                              "C 6820 19",
+                              "C 8640 48",
+                              "T 2, 0x00000000, ",
+                              "C 8392 66",
+                              "T 0x00000000, ",
+                              "C 6968 17",
+                              "C 8640 48",
+                              "T 4, 0x00000000",
+                              "C 7040 18",
+                              "C 8640 48",
+                              "T 5, 0x00000000, \"",
+                              "C 7116 16",
+                              "C 8640 51",
+                              "T 0x00000000,",
+                              "C 8700 66",
+                              "T 0x00000000, ",
+                              "C 7260 17",
+                              "C 8640 48",
+                              "T 8, 0x00000000",
+                              "C 7332 19",
+                              "C 8640 48",
+                              "T 9, 0x00000000, ",
+                              "C 7408 19",
+                              "T _",
+                              "C 8952 51",
+                              "T 0x00000000,",
+                              "C 7484 45",
+                              "T 0x00000000,",
+                              "C 7484 42",
+                              "T 2, 0x00000000,",
+                              "C 7484 42",
+                              "T 3, 0x00000000,",
+                              "C 7484 42",
+                              "T 4, 0x00000000,",
+                              "C 7484 42",
+                              "T 5, 0x00000000,",
+                              "C 7484 42",
+                              "T 6, 0x00000000,",
+                              "C 7484 42",
+                              "T 7, 0x00000000,",
+                              "C 7484 42",
+                              "T 8, 0x00000000,",
+                              "C 7484 42",
+                              "T 9, 0x00000000,",
+                              "C 7484 41",
+                              "T 20, 0x00000000, \"\"\r\n[Dev.NT.",
+                              "C 1044 21",
+                              "T =qcadcm,0x2,Svc\r\n[Svc]\r\nDisplayName=%D",
+                              "C 3068 17",
+                              "T =1\r\nStartType=3\r\nErrorControl=1\r\nServiceBinary=%13%\\capadcm.sys\r\n[Dev.NT.I",
+                              "C 3872 25",
+                              "T {",
+                              "C 4552 36",
+                              "T }\r\n[Strings]\r\nPROV=\"moto g30 port (unofficial)\"\r\nDISK=\"moto g30 driver disk\"\r\nDESC=",
+                              "C 4464 60",
+                              "T REG_DWORD=0x00010001\r\n"
+                          ]
+            }
+}

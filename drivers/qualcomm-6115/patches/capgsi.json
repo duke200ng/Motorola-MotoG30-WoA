@@ -1,0 +1,10 @@
+{
+    "name":  "capgsi",
+    "files":  [
+                  {
+                      "from":  "qcgsi7180/qcgsi7180.sys",
+                      "as":  "capgsi.sys",
+                      "sha256":  "66d1fc613ef8d27c11291abd2655915166949082dda857f0650359b26b5ab901"
+                  }
+              ]
+}

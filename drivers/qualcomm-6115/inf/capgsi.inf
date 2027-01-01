@@ -1,0 +1,46 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%PROV%
+DriverVer=12/23/2026,1.0.0.1
+CatalogFile=capgsi.cat
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%DISK%
+[SourceDisksFiles]
+capgsi.sys=1
+[Files]
+capgsi.sys
+[Manufacturer]
+%PROV%=Std,NTARM64
+[Std.NTARM64]
+%DESC%=Dev,ACPI\CAPR0883
+[Dev.NT]
+CopyFiles=Files
+[Dev.NT.HW]
+AddReg=Acl
+[Acl]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+[Dev.NT.Services]
+AddService=qcgsi,0x2,Svc
+[Svc]
+DisplayName=%DESC%
+ServiceType=1
+StartType=4
+ErrorControl=1
+ServiceBinary=%13%\capgsi.sys
+AddReg=Par
+[Par]
+HKR,Parameters,"NumOfBuffers",0x00010001,0x100
+HKR,Parameters,"A2PCEnabled",0x00010001,1
+[Dev.NT.Wdf]
+KmdfService=qcgsi,Wdf
+[Wdf]
+KmdfLibraryVersion=1.25
+[Strings]
+PROV="moto g30 port (unofficial)"
+DISK="moto g30 driver disk"
+DESC="Qualcomm(R) GSI Bus Device"

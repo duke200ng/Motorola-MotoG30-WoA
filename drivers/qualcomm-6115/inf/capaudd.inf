@@ -1,0 +1,60 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=MEDIA
+ClassGuid={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%PROV%
+DriverVer=12/23/2026,1.0.0.1
+CatalogFile=capaudd.cat
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%DISK%
+[SourceDisksFiles]
+capaudd.sys=1
+[Files]
+capaudd.sys
+[Manufacturer]
+%PROV%=Std,NTARM64
+[Std.NTARM64]
+%DESC%=Dev,ADCM\VEN_CAPR&DEV_0825&SUBSYS_QSIP7180
+%DESC%=Dev,ADCM\VEN_CAPR&DEV_0825
+%DESC%=Dev,ADCM\CAPR0825
+[Dev.NT]
+CopyFiles=Files
+[Dev.NT.HW]
+AddReg=Reg
+[Reg]
+HKR,AUDD\HW_PLATFORM_INFO,"HW_PLATFORM",%REG_DWORD%,0x0
+HKR,AUDD\Parameters,"AnalogUSBAudioSupport",%REG_DWORD%,0x0
+HKR,AUDD\Parameters,"EnableIFRLogging",%REG_DWORD%,0x1
+HKR,AUDD\PWRC,"NoofPEPComponents",%REG_DWORD%,0x8
+HKR,AUDD\BUSINFO,"Bustype",%REG_DWORD%,0xFF
+HKR,AUDD\ExtSpeakerReg,"ExternalSpeakerCodec",%REG_DWORD%,0x0
+HKR,AUDD\ExtSpeakerDevId,"NoofDevIds",%REG_DWORD%,0x1
+HKR,AUDD\ExtSpeakerDevId\1,"DEVID",%REG_DWORD%,0x45
+HKR,AUDD\ExtHeadsetReg,"ExternalHeadsetCodec",%REG_DWORD%,0x0
+HKR,AUDD\GPIO,"NoofGPIOs",%REG_DWORD%,0x0
+HKR,AUDD\CodecInitializationParameters,"MajorVersion",%REG_DWORD%,0x0
+HKR,AUDD\CodecInitializationParameters,"MinorVersion",%REG_DWORD%,0x0
+HKR,AUDD\CodecInitializationParameters,"IsWDSPAvailable",%REG_DWORD%,0x0
+HKR,AUDD\CodecInitializationParameters,"IsMBHCReq",%REG_DWORD%,0x0
+HKR,AUDD\CodecInitializationParameters\SlaveInfo,"NumSlaveTypes",%REG_DWORD%,0x0
+HKR,AUDD\CodecInitializationParameters,"SwrSleep",%REG_DWORD%,0x1
+HKR,AUDD\POWERPROFILES\CommonPowerProfile,"PackagesCount",%REG_DWORD%,0x0
+HKR,AUDD\POWERPROFILES\DevicePowerProfile,"PackagesCount",%REG_DWORD%,0x0
+HKR,AUDD\InterruptInfo,"NoofInterrupts",%REG_DWORD%,0x0
+[Dev.NT.Services]
+AddService=qcauddev,0x2,Svc
+[Svc]
+DisplayName=%DESC%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\capaudd.sys
+LoadOrderGroup=Extended Base
+[Strings]
+PROV="moto g30 port (unofficial)"
+DISK="moto g30 driver disk"
+DESC="Qualcomm(R) Aqstic(TM) Audio Device"
+REG_DWORD=0x00010001

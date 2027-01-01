@@ -1,0 +1,50 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%PROV%
+DriverVer=12/22/2026,1.0.0.1
+CatalogFile=caprfs.cat
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%DISK%
+[SourceDisksFiles]
+caprfs.sys=1
+bootmodem_fs1=1
+bootmodem_fs2=1
+bootmodem_fsg=1
+bootmodem_fsc=1
+[Files]
+caprfs.sys
+bootmodem_fs1
+bootmodem_fs2
+bootmodem_fsg
+bootmodem_fsc
+[Manufacturer]
+%PROV%=Std,NTARM64
+[Std.NTARM64]
+%DESC%=Dev,ACPI\CAPR0817
+[Dev.NT]
+CopyFiles=Files
+[Dev.NT.HW]
+AddReg=Acl
+[Acl]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+[Dev.NT.Services]
+AddService=caprfs,0x2,Svc
+[Svc]
+DisplayName=%DESC%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\caprfs.sys
+[Dev.NT.Wdf]
+KmdfService=caprfs,Wdf
+[Wdf]
+KmdfLibraryVersion=1.25
+[Strings]
+PROV="moto g30 port (unofficial)"
+DISK="moto g30 driver disk"
+DESC="G30 modem storage (file copies)"

@@ -1,0 +1,16 @@
+[
+  { "name": "qcgpio6115", "inf": ["qcgpio7180/qcgpio7180.inf"], "was": "qcgpio7180", "files": { "qcgpio.sys": "qcgpio7180/qcgpio.sys" }, "unchanged": ["qcgpio.sys"] },
+  { "name": "capglink", "files": { "capglink.sys": "qcglink7180/qcglink7180.sys" } },
+  { "name": "cappil", "files": { "cappil.sys": "qcpil/qcpil.sys" } },
+  { "name": "cappdsr", "files": { "cappdsr.sys": "qcpdsr/qcpdsr.sys" }, "firmware": ["modemr.jsn", "modemuw.jsn", "adspr.jsn", "adspua.jsn"] },
+  { "name": "caprfs", "files": { "caprfs.sys": "qcremotefs7180/qcremotefs7180.sys" }, "firmware": ["bootmodem_fs1", "bootmodem_fs2", "bootmodem_fsg", "bootmodem_fsc"] },
+  { "name": "capmodem", "files": { "capsubsys.sys": "qcsubsys7180/qcsubsys7180.sys" }, "firmware": ["g30_modem.mbn"] },
+  { "name": "capgsi", "files": { "capgsi.sys": "qcgsi7180/qcgsi7180.sys" } },
+  { "name": "capipa", "files": { "capipa.sys": "qcipa7180/qcipa7180.sys" } },
+  { "name": "capmbb", "inf": ["qcmbb7180/qcmbb7180.inf"], "files": { "capmbb.sys": "qcmbb7180/qcmbb7180.sys" } },
+  { "name": "capwlan", "inf": ["qcwlan7180/qcwlan7180.inf"], "files": { "qcwlan7180.sys": "qcwlan7180/qcwlan7180.sys", "data.msc": "qcwlan7180/Data.msc" }, "firmware": ["bdwlan.bin", "bdwlanu.bin", "wlanmdsp.mbn"] },
+  { "name": "capadsp", "files": { "capsubsys.sys": "qcsubsys7180/qcsubsys7180.sys" }, "firmware": ["g30_adsp.mbn"] },
+  { "name": "capadcm", "inf": ["qcadcm7180/qcadcm7180.inf", "qcacsp_cls7180/qcacsp_cls7180.inf"], "files": { "capadcm.sys": "qcadcm7180/qcadcm7180.sys", "Bluetooth_cal_qsp.acdb": "qcacsp_cls7180/Bluetooth_cal_qsp.acdb", "Codec_cal_qsp.acdb": "qcacsp_cls7180/Codec_cal_qsp.acdb", "General_cal_qsp.acdb": "qcacsp_cls7180/General_cal_qsp.acdb", "Global_cal_qsp.acdb": "qcacsp_cls7180/Global_cal_qsp.acdb", "Handset_cal_qsp.acdb": "qcacsp_cls7180/Handset_cal_qsp.acdb", "Hdmi_cal_qsp.acdb": "qcacsp_cls7180/Hdmi_cal_qsp.acdb", "Headset_cal_qsp.acdb": "qcacsp_cls7180/Headset_cal_qsp.acdb", "Speaker_cal_qsp.acdb": "qcacsp_cls7180/Speaker_cal_qsp.acdb", "workspaceFile_qsp.qwsp": "qcacsp_cls7180/workspaceFile_qsp.qwsp" } },
+  { "name": "capaudd", "files": { "capaudd.sys": "qcauddev7180/qcauddev7180.sys" } },
+  { "name": "capaudmini", "inf": ["qcaudminiport_Base7180/qcaudminiport_Base7180.inf", "qcaudminiportCLS_Extension7180/qcaudminiportCLS_Extension7180.inf"], "files": { "capaudmini.sys": "qcaudminiport_Base7180/qcaudminiport7180.sys", "AudioResourceConstraints_7180.xml": "qcaudminiport_Base7180/AudioResourceConstraints_7180.xml" } }
+]

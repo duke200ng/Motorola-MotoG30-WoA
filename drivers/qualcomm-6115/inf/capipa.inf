@@ -1,0 +1,48 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%PROV%
+DriverVer=12/23/2026,1.0.0.1
+CatalogFile=capipa.cat
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%DISK%
+[SourceDisksFiles]
+capipa.sys=1
+[Files]
+capipa.sys
+[Manufacturer]
+%PROV%=Std,NTARM64
+[Std.NTARM64]
+%DESC%=Dev,ACPI\CAPR0870
+[Dev.NT]
+CopyFiles=Files
+[Dev.NT.HW]
+AddReg=Acl
+[Acl]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+[Dev.NT.Services]
+AddService=qcipa,0x2,Svc
+[Svc]
+DisplayName=%DESC%
+ServiceType=1
+StartType=4
+ErrorControl=1
+ServiceBinary=%13%\capipa.sys
+AddReg=Par
+[Par]
+HKR,Parameters,"OciMemSize",0x00010001,0x2000
+HKR,Parameters,"OciMemAddr",0x00010001,0x0C123000
+HKR,Parameters,"NumPipes",0x00010001,4
+HKR,Parameters,"PipeCfg",0x00000001,0x04,0x00,0x00,0x05,0x00,0x01,0x0a,0x01,0x02,0x0b,0x01,0x03
+[Dev.NT.Wdf]
+KmdfService=qcipa,Wdf
+[Wdf]
+KmdfLibraryVersion=1.25
+[Strings]
+PROV="moto g30 port (unofficial)"
+DISK="moto g30 driver disk"
+DESC="Qualcomm(R) IPA Bus Device"

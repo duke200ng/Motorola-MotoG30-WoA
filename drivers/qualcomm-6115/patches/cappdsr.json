@@ -1,0 +1,16 @@
+{
+    "name":  "cappdsr",
+    "files":  [
+                  {
+                      "from":  "qcpdsr/qcpdsr.sys",
+                      "as":  "cappdsr.sys",
+                      "sha256":  "09b03a0910402752d39f8b8cc6e40af52b41c56d0fa463935361e35e6e542725"
+                  }
+              ],
+    "firmware":  [
+                     "modemr.jsn",
+                     "modemuw.jsn",
+                     "adspr.jsn",
+                     "adspua.jsn"
+                 ]
+}

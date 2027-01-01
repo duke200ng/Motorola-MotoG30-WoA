@@ -1,0 +1,25 @@
+{
+    "name":  "capmodem",
+    "files":  [
+                  {
+                      "from":  "qcsubsys7180/qcsubsys7180.sys",
+                      "as":  "capsubsys.sys",
+                      "sha256":  "e1e6d88dfd77c523f632277fcf1a5db4c7d63f3827f96e8a21670c5a1d3e674a",
+                      "result":  "2d211af0ca8e6614cfdddac6e253a2d5387567b5fb9d843280cd3e16292b8d28",
+                      "steps":  [
+                                    "C 0 344",
+                                    "D 4BB10B",
+                                    "C 347 78",
+                                    "D 0000000000",
+                                    "C 430 73846",
+                                    "D 14008052",
+                                    "C 74280 144573",
+                                    "D 0080D2",
+                                    "C 218856 544536"
+                                ]
+                  }
+              ],
+    "firmware":  [
+                     "g30_modem.mbn"
+                 ]
+}
