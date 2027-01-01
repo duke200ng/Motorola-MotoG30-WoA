@@ -1,5 +1,5 @@
-param([Parameter(Mandatory)][string]$Dumps, [string]$Out = "$PSScriptRoot\firmware", [string]$SevenZip = "$env:ProgramFiles\7-Zip\7z.exe")
-$ErrorActionPreference = 'Stop'
+param([Parameter(Mandatory)][string]$Dumps, [string]$Out, [string]$SevenZip = "$env:ProgramFiles\7-Zip\7z.exe")
+$ErrorActionPreference = 'Stop'; if (-not $Out) { $Out = "$PSScriptRoot\firmware" }
 if (-not (Test-Path $SevenZip)) { throw '7-Zip not found. Install it, or give its path with -SevenZip.' }
 $sizes = [ordered]@{ 'modem_a.img' = 0; 'fsg_a.img' = 67108864; 'persist.img' = 0; 'modemst1.img' = 2621440; 'modemst2.img' = 2621440; 'fsc.img' = 131072 }
 foreach ($n in $sizes.Keys) {

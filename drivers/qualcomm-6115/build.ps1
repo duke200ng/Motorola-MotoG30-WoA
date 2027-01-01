@@ -1,5 +1,5 @@
-param([Parameter(Mandatory)][string]$Original, [string]$Firmware = "$PSScriptRoot\firmware", [string]$Out = "$PSScriptRoot\out", [string]$Thumbprint)
-$ErrorActionPreference = 'Stop'
+param([Parameter(Mandatory)][string]$Original, [string]$Firmware, [string]$Out, [string]$Thumbprint)
+$ErrorActionPreference = 'Stop'; if (-not $Firmware) { $Firmware = "$PSScriptRoot\firmware" }; if (-not $Out) { $Out = "$PSScriptRoot\out" }
 Add-Type -Path "$PSScriptRoot\Delta.cs"
 $kit = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"; $tools = @{}
 foreach ($t in 'signtool', 'makecat') {

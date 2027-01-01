@@ -25,7 +25,7 @@ What works?
 | Wi-Fi | ✅ | Link maxed out |
 | Mobile data | ✅ | |
 | SMS receiving | ✅ | Needs external app, included in Releases |
-| Touchscreen | ✅ | Driver not included in this repository |
+| Touchscreen | ✅ | |
 | Bluetooth | ❌ | |
 | Cameras | ❌ | |
 | Headphone jack | ❌ | |

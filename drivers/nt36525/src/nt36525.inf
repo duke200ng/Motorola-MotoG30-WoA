@@ -1,0 +1,69 @@
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
+Provider    = %Provider%
+DriverVer   = 01/01/2027, 1.0.0.5
+CatalogFile = nt36525.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Installation_Disk%,,, ""
+
+[SourceDisksFiles]
+nt36525.sys                      = 1,,
+djn1_nt36525c_novatek_ts_fw.bin  = 1
+
+[Manufacturer]
+%Novatek% = Standard, NTARM64
+
+[Standard.NTARM64]
+%TchDriver.DeviceDesc% = TchDriver_Device.NT, ACPI\NTTS6525
+
+[TchDriver_Device.NT]
+CopyFiles = TchDriver_Device.NT.CopyFiles
+AddReg    = TchDriver_Device.NT.Reg
+
+[TchDriver_Device.NT.CopyFiles]
+nt36525.sys
+djn1_nt36525c_novatek_ts_fw.bin
+
+[TchDriver_Device.NT.Reg]
+HKR,, "NVTFWImagePath",  %REG_SZ%, "%13%\djn1_nt36525c_novatek_ts_fw.bin"
+
+[TchDriver_Device.NT.HW]
+AddReg = FilterInst.NT.HW.AddReg
+
+[FilterInst.NT.HW.AddReg]
+HKR,, "UpperFilters",    %REG_MULTI_SZ%, mshidkmdf
+HKR,, "MultiportDevice", %REG_DWORD%,    0
+
+[TchDriver_Device.NT.Services]
+AddService = nt36525, %SPSVCINST_ASSOCSERVICE%, TchDriver_Service_Inst
+
+[TchDriver_Service_Inst]
+DisplayName    = %TchDriver.SVCDESC%
+ServiceType    = %SERVICE_KERNEL_DRIVER%
+StartType      = %SERVICE_DEMAND_START%
+ErrorControl   = %SERVICE_ERROR_NORMAL%
+ServiceBinary  = %13%\nt36525.sys
+LoadOrderGroup = Base
+
+[Strings]
+Provider             = "moto g30 drivers"
+Novatek              = "NovaTek Microelectronics"
+Installation_Disk    = "NovaTek NT36525 SPI Installation Disk"
+TchDriver.DeviceDesc = "NovaTek NT36525 SPI Touch"
+TchDriver.SVCDESC    = "NovaTek NT36525 SPI Touch Driver"
+
+SPSVCINST_ASSOCSERVICE = 0x00000002
+SERVICE_KERNEL_DRIVER  = 1
+SERVICE_DEMAND_START   = 3
+SERVICE_ERROR_NORMAL   = 1
+REG_MULTI_SZ           = 0x00010000
+REG_DWORD              = 0x00010001
+REG_SZ                 = 0x00000000
