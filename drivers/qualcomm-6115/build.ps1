@@ -29,7 +29,7 @@ foreach ($pf in Get-ChildItem "$PSScriptRoot\patches\*.json") {
   $l = [Delta]::ApplyLines([Delta]::Lines((Read-Checked $src $p.inf)), [string[]]$p.inf.steps)
   if ([Delta]::Hash([Delta]::Join($l)) -ne $p.inf.result) { throw "$($p.inf.name): wrong result" }
   $re = '(?i)(?<![\w])(' + ($p.rename -replace '7180$' -join '|') + ')7180(?![\w])'
-  $l = @($l | ForEach-Object { ($_ -replace $re, '${1}6115') -replace '^(\s*QC\s*=\s*)"[^"]*"', '$1"moto g30 port (unofficial)"' })
+  $l = @($l | ForEach-Object { ($_ -replace $re, '${1}6115') -replace '^(\s*(?:QC|QUALCOMM)\s*=\s*)"[^"]*"', '$1"moto g30 port (unofficial)"' })
   [IO.File]::WriteAllBytes("$dst\$new.inf", [Delta]::Join($l)); $list.Add("$new.inf")
   $cdf = "[CatalogHeader]`r`nName=$new.cat`r`nResultDir=$dst`r`nPublicVersion=0x0000001`r`nCatalogVersion=2`r`nHashAlgorithms=SHA256`r`nCATATTR1=0x10010001:OSAttr:2:10.0`r`n`r`n[CatalogFiles]`r`n"
   foreach ($n in $list) { $cdf += "<hash>$n=$dst\$n`r`n" }

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Original, [Parameter(Mandatory)][string]$Patched, [string[]]$Package = @('qcsmmu7180', 'qciommu7180', 'qcdx7180'))
+param([Parameter(Mandatory)][string]$Original, [Parameter(Mandatory)][string]$Patched, [string[]]$Package = @('qcsmmu7180', 'qciommu7180', 'QcTrEE7180', 'qcdx7180'))
 $ErrorActionPreference = 'Stop'
 Add-Type -Path "$PSScriptRoot\Delta.cs"
 $null = New-Item -ItemType Directory -Force "$PSScriptRoot\patches"

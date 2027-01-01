@@ -1,0 +1,62 @@
+{
+    "source":  "QcTrEE7180",
+    "rename":  [
+                   "QcTrEE7180"
+               ],
+    "inf":  {
+                "name":  "QcTrEE7180.inf",
+                "sha256":  "92459bd36d0010be228dccc6a8418f0d13686a91c241288fad056d5cc66bfc27",
+                "result":  "266232a89d6a98aa9b61156d9c6ae510e7f4cbcab810092c17a642ee88f58cd2",
+                "steps":  [
+                              "C 0 76",
+                              "A StartType      = 3               ; SERVICE_BOOT_START",
+                              "C 77 11",
+                              "C 89 2",
+                              "A HKR,%EFIVarService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 92 5",
+                              "A HKR,%WinSecAppService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 98 5",
+                              "C 104 12",
+                              "A HKR,%PlayReadyService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 117 9",
+                              "A HKR,%Hdcp2p2Service.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 127 9",
+                              "A HKR,%Hdcp1Service.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 137 9",
+                              "A HKR,%HdcpSrmService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 147 9",
+                              "A HKR,%BiometricService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 157 9",
+                              "A HKR,%InlineCryptoService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 167 10",
+                              "A HKR,%TPMService.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 178 8",
+                              "A HKR,%DxHdcp2Service.RegKey%,Enabled,%REG_DWORD%,0",
+                              "C 187 15",
+                              "A HKR,%Param.RegKey%,RegisterShmBridge,%REG_DWORD%,0x00",
+                              "C 203 47"
+                          ]
+            },
+    "files":  [
+                  {
+                      "name":  "hdcp1.mbn",
+                      "sha256":  "4c5fe767ffd2a2cafa873d994d457fc4afcc24aa44170c774cbcc14f12207c7e"
+                  },
+                  {
+                      "name":  "hdcp2p2.mbn",
+                      "sha256":  "310427d22d7e0b374d7c333bd551ebbc7acc8b4b35fec4856c96d575f99c8a63"
+                  },
+                  {
+                      "name":  "hdcpsrm.mbn",
+                      "sha256":  "8a637244fce4536b8a6bed6731036368ea2557199a77c6f07b8e9477cff2eb16"
+                  },
+                  {
+                      "name":  "pr_3_wp.mbn",
+                      "sha256":  "8b8ae91da5e5db7190e7aa4b7bc54e6309829b8845a3d4c5cc1ddcae408b9395"
+                  },
+                  {
+                      "name":  "QcTrEE7180.sys",
+                      "sha256":  "777b052e1a12d266aa0ceb9ce12b0719cb35148f1e0190b825ea42047f7cc9bd"
+                  }
+              ]
+}
