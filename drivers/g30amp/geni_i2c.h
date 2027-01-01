@@ -133,4 +133,18 @@ GINLINE u32 GiRead (GENI_I2C *g, u32 addr, u8 reg, u8 *out, u32 len)
   for (i = 0; i < len; i++) out[i] = (u8) (w >> (8 * i));
   return GI_OK;
 }
+
+#ifdef GI_WITH_WRITE
+
+GINLINE u32 GiWrite16 (GENI_I2C *g, u32 addr, u8 reg, u16 val)
+{
+  if (addr > 0x7F) return GI_HW;
+  GiDrain ();
+  GWR (G_M_IRQ_CLEAR, 0xFFFFFFFF);
+  GWR (G_I2C_TX_LEN, 3);
+  GWR (G_M_CMD0, (1u << 27) | (addr << 9));
+  GWR (G_TX_FIFO, (u32) reg | ((u32) (val >> 8) << 8) | ((u32) (val & 0xFF) << 16));
+  return GiFinish (g);
+}
+#endif
 #endif

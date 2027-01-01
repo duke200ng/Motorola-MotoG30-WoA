@@ -80,6 +80,12 @@ GINLINE u32 AcBus (AMPCHECK *a)
   return (a->err[4] == GI_OK && (a->reg[4] & 1) != 0) ? AC_OK : AC_NOT_OFF;
 }
 
+#ifndef AC_WORK
+#define AC_WORK(a) AcBus (a)
+#else
+GINLINE u32 AC_WORK (AMPCHECK *a);
+#endif
+
 GINLINE void AmpCheck (AMPCHECK *a)
 {
   static const u32 pin[3] = { PIN_SDA, PIN_SCL, PIN_RST };
@@ -103,7 +109,7 @@ GINLINE void AmpCheck (AMPCHECK *a)
     PWR (PIN_RST, 4, 2);
     for (i = 0; i < 100; i++) GDELAY (50);
     AcPin (PIN_SDA, 1u << 2); AcPin (PIN_SCL, 1u << 2);
-    a->result = AcBus (a);
+    a->result = AC_WORK (a);
   }
   STEP (6);
   PWR (PIN_RST, 4, a->io[2] & 2);

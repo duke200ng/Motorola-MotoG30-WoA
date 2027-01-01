@@ -16,6 +16,6 @@ try {
   foreach ($x in 'DEV_0824', 'DEV_0825', 'DEV_082C') { if (-not (Wait-For { Test-Ok $x } 60)) { throw "$x does not run." } }
   if (-not (Wait-For { @(Get-PnpDevice -Class AudioEndpoint -PresentOnly -ErrorAction SilentlyContinue).Count } 90)) { throw 'Windows lists no sound output.' }
   Write-Log 'The sound card is running.'
-  Write-Log 'The speaker amplifier stays off, so nothing is audible yet.'
+  $sp = "$dir\speaker\start-speaker.ps1"; if (Test-Path $sp) { & $sp -Auto } else { Write-Log 'The speaker amplifier stays off. Run start-speaker.ps1 from drivers\g30amp once to test it and switch it on.' }
   Start-Sleep 60; Remove-Item $mark -Force; Write-Log 'Windows is still running after 60 seconds, this start counts as good.'
 } catch { Write-Log "Not started: $($_.Exception.Message)"; Remove-Item $mark -Force -ErrorAction SilentlyContinue }

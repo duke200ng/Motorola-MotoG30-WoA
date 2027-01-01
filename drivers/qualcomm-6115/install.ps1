@@ -9,6 +9,8 @@ function Get-Oem([string]$name) { foreach ($f in Get-ChildItem "$env:windir\INF\
 function Set-Value($k, $n, $v) { $r = $hk.CreateSubKey($k); if ($null -eq $v) { $r.DeleteValue($n, $false) } else { $r.SetValue($n, [int]$v, 'DWord') }; $r.Flush(); $r.Close() }
 if ($Undo) {
   Unregister-ScheduledTask -TaskName $task -Confirm:$false -ErrorAction SilentlyContinue
+  foreach ($n in 'g30spk', 'g30spkq') { if ($hk.OpenSubKey("SYSTEM\CurrentControlSet\Services\$n")) { $null = & "$sys\sc.exe" stop $n; $null = & "$sys\sc.exe" delete $n; Start-Sleep 1 }; Remove-Item "$sys\drivers\$n.sys" -Force -ErrorAction SilentlyContinue }
+  if (Test-Path "$dir\speaker") { Remove-Item "$dir\speaker" -Recurse -Force }
   foreach ($p in $packages[($packages.Count - 1)..0]) { foreach ($i in @(Get-Oem $p)) { $null = & "$sys\pnputil.exe" /delete-driver $i /uninstall /force; "$p removed, exit $LASTEXITCODE" } }
   if (Test-Path "$dir\rfs") { Remove-Item "$dir\rfs" -Recurse -Force }
   foreach ($f in 'modem-files-done.txt', 'starting-modem.txt', 'starting-sound.txt') { Remove-Item "$dir\$f" -Force -ErrorAction SilentlyContinue }
