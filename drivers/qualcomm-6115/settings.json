@@ -1,0 +1,9 @@
+[
+  { "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "TdrDelay", "value": 60, "why": "Seconds before Windows resets the GPU" },
+  { "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "DisableAutoAcpiPostDeivce", "value": 0, "why": "Lets the driver take over the panel. The spelling is Windows' own" },
+  { "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler", "name": "EnablePreemption", "value": 0, "why": "The GPU hung at a job switch during testing" },
+  { "key": "SOFTWARE\\QCOM\\Drivers\\Dx12UMD", "name": "pnZU3S/OiRDc", "value": 1, "why": "Skips the setup of a hardware block that fails on this chip, otherwise DirectX 12 does not start" },
+  { "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching", "name": "SearchOrderConfig", "value": 0, "why": "Windows Update would install the original SMMU driver, which freezes the phone" },
+  { "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "ExcludeWUDriversInQualityUpdate", "value": 1, "why": "Same reason" },
+  { "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Device Metadata", "name": "PreventDeviceMetadataFromNetwork", "value": 1, "why": "Same reason" }
+]

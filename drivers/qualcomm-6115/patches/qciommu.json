@@ -1,0 +1,35 @@
+{
+    "source":  "qciommu7180",
+    "rename":  [
+                   "qciommu7180",
+                   "qciommu7180"
+               ],
+    "inf":  {
+                "name":  "qciommu7180.inf",
+                "sha256":  "02df815ecdfedbcc317d3238213299925fef34cf495f6f302852caf2ca77e9d7",
+                "result":  "3f9d366723ce643b43268e4df4d4d4006241fa18570e0c827094991f9fa83576",
+                "steps":  [
+                              "C 0 62",
+                              "A HKR,Parameters\\1\\MMUV,\"Type\",%REG_DWORD%, 0x0 ; ARM SMMU500 = 0, QCSMMU = 1",
+                              "C 63 128"
+                          ]
+            },
+    "files":  [
+                  {
+                      "name":  "qciommu7180.sys",
+                      "sha256":  "95d7e64bf9ddf511b0c725d1d5508c62549345ea383e01ea7a3cd14d7b623d2b",
+                      "result":  "5c411b88fa915274b8e35634da0a94092e9c56079f94de78f12579cbc390350c",
+                      "steps":  [
+                                    "C 0 344",
+                                    "D A10604",
+                                    "C 347 78",
+                                    "D 0000000000",
+                                    "C 430 184691",
+                                    "D 008052",
+                                    "C 185124 65",
+                                    "D 008052",
+                                    "C 185192 27288"
+                                ]
+                  }
+              ]
+}
